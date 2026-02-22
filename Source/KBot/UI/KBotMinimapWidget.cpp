@@ -18,11 +18,11 @@ void UKBotMinimapWidget::NativeOnInitialized()
 	if (!Root) return;
 	WidgetTree->RootWidget = Root;
 
-	// Background
+	// Background (dark navy holographic radar)
 	MapBackground = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("MapBG"));
 	if (MapBackground)
 	{
-		MapBackground->SetBrushColor(FLinearColor(0.f, 0.f, 0.f, 0.5f));
+		MapBackground->SetBrushColor(FLinearColor(0.01f, 0.03f, 0.08f, 0.75f));
 		UCanvasPanelSlot* BGSlot = Root->AddChildToCanvas(MapBackground);
 		BGSlot->SetAnchors(FAnchors(1.f, 0.f, 1.f, 0.f));
 		BGSlot->SetPosition(FVector2D(-MinimapSize - 20.f, 60.f));
@@ -39,11 +39,11 @@ void UKBotMinimapWidget::NativeOnInitialized()
 		CanvasSlot->SetSize(FVector2D(MinimapSize, MinimapSize));
 	}
 
-	// Player arrow (center dot, always at center)
+	// Player arrow (center dot — bright cyan)
 	PlayerArrow = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("PlayerDot"));
 	if (PlayerArrow && MinimapCanvas)
 	{
-		PlayerArrow->SetBrushColor(FLinearColor::White);
+		PlayerArrow->SetBrushColor(FLinearColor(0.3f, 0.9f, 1.0f));
 		UCanvasPanelSlot* ArrowSlot = MinimapCanvas->AddChildToCanvas(PlayerArrow);
 		ArrowSlot->SetAnchors(FAnchors(0.5f, 0.5f, 0.5f, 0.5f));
 		ArrowSlot->SetAlignment(FVector2D(0.5f, 0.5f));
@@ -57,7 +57,7 @@ void UKBotMinimapWidget::NativeOnInitialized()
 		UBorder* Dot = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), *FString::Printf(TEXT("TeamDot_%d"), i));
 		if (Dot && MinimapCanvas)
 		{
-			Dot->SetBrushColor(FLinearColor(0.2f, 0.6f, 1.f));
+			Dot->SetBrushColor(FLinearColor(0.2f, 0.7f, 1.0f)); // Friendly cyan
 			Dot->SetVisibility(ESlateVisibility::Collapsed);
 			UCanvasPanelSlot* DotSlot = MinimapCanvas->AddChildToCanvas(Dot);
 			DotSlot->SetAnchors(FAnchors(0.5f, 0.5f, 0.5f, 0.5f));
@@ -74,7 +74,7 @@ void UKBotMinimapWidget::NativeOnInitialized()
 		UBorder* Dot = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), *FString::Printf(TEXT("ObjDot_%d"), i));
 		if (Dot && MinimapCanvas)
 		{
-			Dot->SetBrushColor(FLinearColor(1.f, 0.8f, 0.f));
+			Dot->SetBrushColor(FLinearColor(0.9f, 0.75f, 0.2f)); // Gold objectives
 			Dot->SetVisibility(ESlateVisibility::Collapsed);
 			UCanvasPanelSlot* ObjSlot = MinimapCanvas->AddChildToCanvas(Dot);
 			ObjSlot->SetAnchors(FAnchors(0.5f, 0.5f, 0.5f, 0.5f));

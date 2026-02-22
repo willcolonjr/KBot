@@ -23,11 +23,11 @@ void UKBotDeployWidget::NativeOnInitialized()
 	if (!Root) return;
 	WidgetTree->RootWidget = Root;
 
-	// --- Dark overlay background ---
+	// --- Dark overlay background (space station interior) ---
 	UBorder* Background = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("Background"));
 	if (Background)
 	{
-		Background->SetBrushColor(FLinearColor(0.02f, 0.02f, 0.05f, 0.85f));
+		Background->SetBrushColor(FLinearColor(0.01f, 0.02f, 0.05f, 0.92f));
 		UCanvasPanelSlot* BgSlot = Root->AddChildToCanvas(Background);
 		BgSlot->SetAnchors(FAnchors(0.f, 0.f, 1.f, 1.f));
 		BgSlot->SetOffsets(FMargin(0.f));
@@ -47,10 +47,10 @@ void UKBotDeployWidget::NativeOnInitialized()
 	UTextBlock* Title = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("Title"));
 	if (Title)
 	{
-		Title->SetText(FText::FromString(TEXT("SELECT CLASS")));
-		Title->SetColorAndOpacity(FSlateColor(FLinearColor::White));
+		Title->SetText(FText::FromString(TEXT("OPERATIVE SELECTION")));
+		Title->SetColorAndOpacity(FSlateColor(FLinearColor(0.9f, 0.8f, 0.3f))); // Gold header
 		FSlateFontInfo Font = Title->GetFont();
-		Font.Size = 28;
+		Font.Size = 26;
 		Title->SetFont(Font);
 		Title->SetJustification(ETextJustify::Center);
 		UVerticalBoxSlot* TitleSlot = Cast<UVerticalBoxSlot>(VBox->AddChild(Title));
@@ -79,8 +79,8 @@ void UKBotDeployWidget::NativeOnInitialized()
 	SelectedClassText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("SelectedText"));
 	if (SelectedClassText)
 	{
-		SelectedClassText->SetText(FText::FromString(TEXT("Selected: ASSAULT")));
-		SelectedClassText->SetColorAndOpacity(FSlateColor(FLinearColor(0.5f, 0.8f, 1.f)));
+		SelectedClassText->SetText(FText::FromString(TEXT("Active: ASSAULT")));
+		SelectedClassText->SetColorAndOpacity(FSlateColor(FLinearColor(0.3f, 0.85f, 1.0f))); // Cyan
 		FSlateFontInfo Font = SelectedClassText->GetFont();
 		Font.Size = 14;
 		SelectedClassText->SetFont(Font);
@@ -93,7 +93,7 @@ void UKBotDeployWidget::NativeOnInitialized()
 	UButton* DeployButton = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("DeployButton"));
 	if (DeployButton)
 	{
-		DeployButton->SetBackgroundColor(FLinearColor(0.1f, 0.7f, 0.2f));
+		DeployButton->SetBackgroundColor(FLinearColor(0.1f, 0.5f, 0.9f)); // Sci-fi blue deploy
 		DeployButton->OnClicked.AddDynamic(this, &UKBotDeployWidget::OnDeployClicked);
 
 		UTextBlock* DeployText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("DeployText"));
@@ -135,7 +135,7 @@ UButton* UKBotDeployWidget::CreateClassButton(const FText& Label, UVerticalBox* 
 		Button->AddChild(Text);
 	}
 
-	Button->SetBackgroundColor(FLinearColor(0.15f, 0.15f, 0.2f));
+	Button->SetBackgroundColor(FLinearColor(0.06f, 0.08f, 0.14f)); // Dark navy button
 	ClassButtons.Add(Button);
 
 	UVerticalBoxSlot* BtnSlot = Cast<UVerticalBoxSlot>(Parent->AddChild(Button));
@@ -155,7 +155,7 @@ void UKBotDeployWidget::SelectClass(EKBotSoldierClass InClass)
 	if (SelectedClassText)
 	{
 		int32 Idx = FMath::Clamp((int32)SelectedClass, 0, 4);
-		SelectedClassText->SetText(FText::FromString(FString::Printf(TEXT("Selected: %s"), *ClassNames[Idx])));
+		SelectedClassText->SetText(FText::FromString(FString::Printf(TEXT("Active: %s"), *ClassNames[Idx])));
 	}
 
 	// Highlight selected button
@@ -163,8 +163,8 @@ void UKBotDeployWidget::SelectClass(EKBotSoldierClass InClass)
 	{
 		if (!ClassButtons[i]) continue;
 		FLinearColor Color = (i == (int32)SelectedClass)
-			? FLinearColor(0.2f, 0.4f, 0.8f)
-			: FLinearColor(0.15f, 0.15f, 0.2f);
+			? FLinearColor(0.15f, 0.4f, 0.85f) // Selected: bright blue
+			: FLinearColor(0.06f, 0.08f, 0.14f); // Unselected: dark navy
 		ClassButtons[i]->SetBackgroundColor(Color);
 	}
 }

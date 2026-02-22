@@ -5,6 +5,8 @@
 #include "KBotCapturePoint.generated.h"
 
 class USphereComponent;
+class UStaticMeshComponent;
+class UMaterialInstanceDynamic;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnCaptureStateChanged, int32, NewTeam, float, CaptureProgress);
 
@@ -67,4 +69,14 @@ protected:
 
 	UPROPERTY()
 	TArray<TObjectPtr<AActor>> OverlappingActors;
+
+	/** Holographic marker mesh above the capture point */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Visual")
+	TObjectPtr<UStaticMeshComponent> HoloMarkerMesh;
+
+	/** Dynamic material for team-colored hologram */
+	UPROPERTY()
+	TObjectPtr<UMaterialInstanceDynamic> HoloMarkerDynMat;
+
+	void UpdateHoloMarkerColor();
 };

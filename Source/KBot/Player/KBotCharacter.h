@@ -10,6 +10,7 @@ class UInputAction;
 class UCameraComponent;
 class USpringArmComponent;
 class UStaticMeshComponent;
+class UMaterialInstanceDynamic;
 class UKBotHealthComponent;
 class AKBotWeaponBase;
 
@@ -87,6 +88,10 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Mesh")
 	TObjectPtr<UStaticMeshComponent> BodyMesh;
+
+	/** Dynamic material instance for team-colored sci-fi armor */
+	UPROPERTY()
+	TObjectPtr<UMaterialInstanceDynamic> ArmorDynMat;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Health")
 	TObjectPtr<UKBotHealthComponent> HealthComponent;

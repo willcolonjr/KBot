@@ -12,6 +12,8 @@
 #include "Weapons/KBotWeaponBase.h"
 #include "KBotGameModeBase.h"
 #include "Player/KBotPlayerController.h"
+#include "Player/KBotPlayerState.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Net/UnrealNetwork.h"
 
 AKBotCharacter::AKBotCharacter()
@@ -63,6 +65,27 @@ void AKBotCharacter::BeginPlay()
 	if (IsLocallyControlled() && BodyMesh)
 	{
 		BodyMesh->SetVisibility(false);
+	}
+
+	// ── Apply team-colored sci-fi armor material ──
+	if (BodyMesh)
+	{
+		int32 Team = 0;
+		if (AKBotPlayerState* PS = GetPlayerState<AKBotPlayerState>())
+		{
+			Team = PS->GetTeamID();
+		}
+
+		FString MatPath = (Team == 1)
+			? TEXT("/Game/Materials/MI_Armor_Team1")
+			: TEXT("/Game/Materials/MI_Armor_Team0");
+
+		UMaterialInterface* ArmorMat = LoadObject<UMaterialInterface>(nullptr, *MatPath);
+		if (ArmorMat)
+		{
+			ArmorDynMat = UMaterialInstanceDynamic::Create(ArmorMat, this);
+			BodyMesh->SetMaterial(0, ArmorDynMat);
+		}
 	}
 }
 

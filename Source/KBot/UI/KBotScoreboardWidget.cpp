@@ -32,11 +32,11 @@ void UKBotScoreboardWidget::NativeOnInitialized()
 	if (!RootCanvas) return;
 	WidgetTree->RootWidget = RootCanvas;
 
-	// Semi-transparent background
+	// Semi-transparent dark navy background
 	Background = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("ScoreBG"));
 	if (Background)
 	{
-		Background->SetBrushColor(FLinearColor(0.f, 0.f, 0.f, 0.7f));
+		Background->SetBrushColor(FLinearColor(0.01f, 0.03f, 0.06f, 0.88f));
 		UCanvasPanelSlot* BGSlot = RootCanvas->AddChildToCanvas(Background);
 		BGSlot->SetAnchors(FAnchors(0.1f, 0.1f, 0.9f, 0.9f));
 		BGSlot->SetOffsets(FMargin(0.f));
@@ -98,16 +98,16 @@ void UKBotScoreboardWidget::RebuildScoreboard()
 	// Headers
 	auto AddHeader = [this](UVerticalBox* Column, const FString& TeamName)
 	{
-		UTextBlock* Header = CreateTextCell(TeamName, 20, FLinearColor(1.f, 0.8f, 0.f));
+		UTextBlock* Header = CreateTextCell(TeamName, 18, FLinearColor(0.9f, 0.8f, 0.3f)); // Gold header
 		if (Header) Column->AddChild(Header);
 
 		UHorizontalBox* HeaderRow = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
 		if (HeaderRow)
 		{
-			UTextBlock* NameH = CreateTextCell(TEXT("Name"), 14, FLinearColor(0.7f, 0.7f, 0.7f));
-			UTextBlock* KillsH = CreateTextCell(TEXT("K"), 14, FLinearColor(0.7f, 0.7f, 0.7f));
-			UTextBlock* DeathsH = CreateTextCell(TEXT("D"), 14, FLinearColor(0.7f, 0.7f, 0.7f));
-			UTextBlock* ScoreH = CreateTextCell(TEXT("Score"), 14, FLinearColor(0.7f, 0.7f, 0.7f));
+			UTextBlock* NameH = CreateTextCell(TEXT("OPERATIVE"), 12, FLinearColor(0.4f, 0.5f, 0.6f));
+			UTextBlock* KillsH = CreateTextCell(TEXT("K"), 12, FLinearColor(0.4f, 0.5f, 0.6f));
+			UTextBlock* DeathsH = CreateTextCell(TEXT("D"), 12, FLinearColor(0.4f, 0.5f, 0.6f));
+			UTextBlock* ScoreH = CreateTextCell(TEXT("PTS"), 12, FLinearColor(0.4f, 0.5f, 0.6f));
 
 			if (NameH) { HeaderRow->AddChild(NameH); SetFillSize(NameH, 3.f); }
 			if (KillsH) { HeaderRow->AddChild(KillsH); SetFillSize(KillsH, 1.f); }
@@ -117,8 +117,8 @@ void UKBotScoreboardWidget::RebuildScoreboard()
 		}
 	};
 
-	AddHeader(Team0Column, TEXT("US TEAM"));
-	AddHeader(Team1Column, TEXT("RU TEAM"));
+	AddHeader(Team0Column, TEXT("UEF \u2014 UNITED EARTH FEDERATION"));
+	AddHeader(Team1Column, TEXT("ARC \u2014 AUTONOMOUS REPUBLIC"));
 
 	// Gather player states
 	AGameStateBase* GS = GetWorld()->GetGameState<AGameStateBase>();
@@ -133,7 +133,7 @@ void UKBotScoreboardWidget::RebuildScoreboard()
 		if (!Column) continue;
 
 		int32 Score = KPS->GetKills() * 100;
-		FLinearColor RowColor = FLinearColor::White;
+		FLinearColor RowColor = FLinearColor(0.78f, 0.82f, 0.88f); // Light steel text
 
 		UHorizontalBox* Row = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
 		if (Row)

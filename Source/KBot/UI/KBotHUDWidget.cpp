@@ -22,28 +22,29 @@ void UKBotHUDWidget::NativeOnInitialized()
 	if (!Root) return;
 	WidgetTree->RootWidget = Root;
 
-	// --- Health Bar (bottom-left) ---
+	// --- Health Bar (bottom-left, sci-fi cyan theme) ---
 	HealthBar = WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass(), TEXT("HealthBar"));
 	if (HealthBar)
 	{
-		HealthBar->SetFillColorAndOpacity(FLinearColor(0.1f, 0.8f, 0.1f));
+		HealthBar->SetFillColorAndOpacity(FLinearColor(0.2f, 0.8f, 1.0f)); // Cyan health
 		HealthBar->SetPercent(1.0f);
+		HealthBar->WidgetStyle.BackgroundImage.TintColor = FSlateColor(FLinearColor(0.02f, 0.05f, 0.1f, 0.7f));
 		UCanvasPanelSlot* HealthSlot = Root->AddChildToCanvas(HealthBar);
 		HealthSlot->SetAnchors(FAnchors(0.f, 1.f, 0.f, 1.f));
 		HealthSlot->SetPosition(FVector2D(20.f, -60.f));
-		HealthSlot->SetSize(FVector2D(250.f, 20.f));
+		HealthSlot->SetSize(FVector2D(250.f, 16.f));
 	}
 
-	// --- Health Text (above health bar) ---
+	// --- Health Text (above health bar, digital cyan) ---
 	HealthText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("HealthText"));
 	if (HealthText)
 	{
-		HealthText->SetText(FText::FromString(TEXT("100")));
-		HealthText->SetColorAndOpacity(FSlateColor(FLinearColor::White));
+		HealthText->SetText(FText::FromString(TEXT("HP 100")));
+		HealthText->SetColorAndOpacity(FSlateColor(FLinearColor(0.3f, 0.85f, 1.0f))); // Cyan
 		HealthText->SetShadowOffset(FVector2D(1.f, 1.f));
-		HealthText->SetShadowColorAndOpacity(FLinearColor::Black);
+		HealthText->SetShadowColorAndOpacity(FLinearColor(0.f, 0.1f, 0.2f));
 		FSlateFontInfo Font = HealthText->GetFont();
-		Font.Size = 16;
+		Font.Size = 18;
 		HealthText->SetFont(Font);
 		UCanvasPanelSlot* HTextSlot = Root->AddChildToCanvas(HealthText);
 		HTextSlot->SetAnchors(FAnchors(0.f, 1.f, 0.f, 1.f));
@@ -51,50 +52,69 @@ void UKBotHUDWidget::NativeOnInitialized()
 		HTextSlot->SetAutoSize(true);
 	}
 
-	// --- Ammo Counter (bottom-right) ---
+	// --- Ammo Counter (bottom-right, digital readout) ---
 	AmmoText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("AmmoText"));
 	if (AmmoText)
 	{
-		AmmoText->SetText(FText::FromString(TEXT("30 / 180")));
-		AmmoText->SetColorAndOpacity(FSlateColor(FLinearColor::White));
+		AmmoText->SetText(FText::FromString(TEXT("AMMO 30 | 180")));
+		AmmoText->SetColorAndOpacity(FSlateColor(FLinearColor(0.85f, 0.88f, 0.92f))); // Light gray
 		AmmoText->SetShadowOffset(FVector2D(1.f, 1.f));
-		AmmoText->SetShadowColorAndOpacity(FLinearColor::Black);
+		AmmoText->SetShadowColorAndOpacity(FLinearColor(0.f, 0.05f, 0.1f));
 		FSlateFontInfo Font = AmmoText->GetFont();
-		Font.Size = 22;
+		Font.Size = 20;
 		AmmoText->SetFont(Font);
 		UCanvasPanelSlot* AmmoSlot = Root->AddChildToCanvas(AmmoText);
 		AmmoSlot->SetAnchors(FAnchors(1.f, 1.f, 1.f, 1.f));
-		AmmoSlot->SetPosition(FVector2D(-180.f, -60.f));
+		AmmoSlot->SetPosition(FVector2D(-220.f, -60.f));
 		AmmoSlot->SetAutoSize(true);
 	}
 
-	// --- Crosshair (center) ---
+	// --- Crosshair (center, sci-fi diamond reticle) ---
 	CrosshairDot = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("Crosshair"));
 	if (CrosshairDot)
 	{
-		CrosshairDot->SetBrushColor(FLinearColor::White);
+		CrosshairDot->SetBrushColor(FLinearColor(0.3f, 0.9f, 1.0f, 0.8f)); // Cyan reticle
 		UCanvasPanelSlot* CrossSlot = Root->AddChildToCanvas(CrosshairDot);
 		CrossSlot->SetAnchors(FAnchors(0.5f, 0.5f, 0.5f, 0.5f));
 		CrossSlot->SetAlignment(FVector2D(0.5f, 0.5f));
 		CrossSlot->SetPosition(FVector2D(0.f, 0.f));
-		CrossSlot->SetSize(FVector2D(4.f, 4.f));
+		CrossSlot->SetSize(FVector2D(3.f, 3.f));
 	}
 
-	// --- Team Tickets (top-center) ---
+	// --- Crosshair arms (top/bottom/left/right lines) ---
+	auto MakeCrosshairLine = [&](const FString& Name, FVector2D Pos, FVector2D Size)
+	{
+		UBorder* Line = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), *Name);
+		if (Line)
+		{
+			Line->SetBrushColor(FLinearColor(0.3f, 0.9f, 1.0f, 0.6f));
+			UCanvasPanelSlot* LineSlot = Root->AddChildToCanvas(Line);
+			LineSlot->SetAnchors(FAnchors(0.5f, 0.5f, 0.5f, 0.5f));
+			LineSlot->SetAlignment(FVector2D(0.5f, 0.5f));
+			LineSlot->SetPosition(Pos);
+			LineSlot->SetSize(Size);
+		}
+	};
+	MakeCrosshairLine(TEXT("CrossTop"), FVector2D(0.f, -10.f), FVector2D(1.5f, 8.f));
+	MakeCrosshairLine(TEXT("CrossBot"), FVector2D(0.f, 10.f), FVector2D(1.5f, 8.f));
+	MakeCrosshairLine(TEXT("CrossLeft"), FVector2D(-10.f, 0.f), FVector2D(8.f, 1.5f));
+	MakeCrosshairLine(TEXT("CrossRight"), FVector2D(10.f, 0.f), FVector2D(8.f, 1.5f));
+
+	// --- Team Tickets (top-center, faction colored) ---
 	TicketsText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass(), TEXT("TicketsText"));
 	if (TicketsText)
 	{
-		TicketsText->SetText(FText::FromString(TEXT("US 800  |  RU 800")));
-		TicketsText->SetColorAndOpacity(FSlateColor(FLinearColor::White));
+		TicketsText->SetText(FText::FromString(TEXT("UEF 800  \u2022  ARC 800")));
+		TicketsText->SetColorAndOpacity(FSlateColor(FLinearColor(0.85f, 0.88f, 0.92f))); // Light gray
 		TicketsText->SetShadowOffset(FVector2D(1.f, 1.f));
-		TicketsText->SetShadowColorAndOpacity(FLinearColor::Black);
+		TicketsText->SetShadowColorAndOpacity(FLinearColor(0.f, 0.03f, 0.08f));
 		FSlateFontInfo Font = TicketsText->GetFont();
 		Font.Size = 18;
 		TicketsText->SetFont(Font);
 		UCanvasPanelSlot* TickSlot = Root->AddChildToCanvas(TicketsText);
 		TickSlot->SetAnchors(FAnchors(0.5f, 0.f, 0.5f, 0.f));
 		TickSlot->SetAlignment(FVector2D(0.5f, 0.f));
-		TickSlot->SetPosition(FVector2D(0.f, 20.f));
+		TickSlot->SetPosition(FVector2D(0.f, 15.f));
 		TickSlot->SetAutoSize(true);
 	}
 
@@ -132,14 +152,15 @@ void UKBotHUDWidget::UpdateHUD()
 			if (HealthBar)
 			{
 				HealthBar->SetPercent(Percent);
+				// Sci-fi gradient: Cyan > Yellow > Red
 				FLinearColor BarColor = Percent > 0.5f
-					? FLinearColor::LerpUsingHSV(FLinearColor(1.f, 1.f, 0.f), FLinearColor(0.1f, 0.8f, 0.1f), (Percent - 0.5f) * 2.f)
-					: FLinearColor::LerpUsingHSV(FLinearColor(0.8f, 0.1f, 0.1f), FLinearColor(1.f, 1.f, 0.f), Percent * 2.f);
+					? FLinearColor::LerpUsingHSV(FLinearColor(0.9f, 0.9f, 0.2f), FLinearColor(0.2f, 0.8f, 1.0f), (Percent - 0.5f) * 2.f)
+					: FLinearColor::LerpUsingHSV(FLinearColor(1.0f, 0.15f, 0.1f), FLinearColor(0.9f, 0.9f, 0.2f), Percent * 2.f);
 				HealthBar->SetFillColorAndOpacity(BarColor);
 			}
 			if (HealthText)
 			{
-				HealthText->SetText(FText::FromString(FString::Printf(TEXT("%.0f"), Health->GetHealth())));
+				HealthText->SetText(FText::FromString(FString::Printf(TEXT("HP %.0f"), Health->GetHealth())));
 			}
 		}
 	}
@@ -150,8 +171,17 @@ void UKBotHUDWidget::UpdateHUD()
 		AKBotWeaponBase* Weapon = Character->GetCurrentWeapon();
 		if (Weapon)
 		{
-			AmmoText->SetText(FText::FromString(FString::Printf(TEXT("%d / %d"),
+			AmmoText->SetText(FText::FromString(FString::Printf(TEXT("AMMO %d | %d"),
 				Weapon->GetCurrentAmmo(), Weapon->GetReserveAmmo())));
+			// Flash cyan when low ammo
+			if (Weapon->GetCurrentAmmo() <= 5)
+			{
+				AmmoText->SetColorAndOpacity(FSlateColor(FLinearColor(1.0f, 0.3f, 0.2f))); // Red warning
+			}
+			else
+			{
+				AmmoText->SetColorAndOpacity(FSlateColor(FLinearColor(0.85f, 0.88f, 0.92f))); // Normal
+			}
 		}
 		else
 		{
@@ -165,7 +195,7 @@ void UKBotHUDWidget::UpdateHUD()
 		AKBotGameStateBase* GS = GetWorld()->GetGameState<AKBotGameStateBase>();
 		if (GS)
 		{
-			TicketsText->SetText(FText::FromString(FString::Printf(TEXT("US %d  |  RU %d"),
+			TicketsText->SetText(FText::FromString(FString::Printf(TEXT("UEF %d  \u2022  ARC %d"),
 				GS->GetTeam0Tickets(), GS->GetTeam1Tickets())));
 		}
 	}
@@ -179,12 +209,12 @@ void UKBotHUDWidget::AddKillFeedEntry(const FString& KillerName, const FString& 
 	if (!Entry) return;
 
 	Entry->SetText(FText::FromString(FString::Printf(TEXT("%s [%s] %s"), *KillerName, *WeaponName, *VictimName)));
-	Entry->SetColorAndOpacity(FSlateColor(FLinearColor::White));
+	Entry->SetColorAndOpacity(FSlateColor(FLinearColor(0.75f, 0.8f, 0.88f))); // Light steel
 	FSlateFontInfo Font = Entry->GetFont();
 	Font.Size = 12;
 	Entry->SetFont(Font);
 	Entry->SetShadowOffset(FVector2D(1.f, 1.f));
-	Entry->SetShadowColorAndOpacity(FLinearColor::Black);
+	Entry->SetShadowColorAndOpacity(FLinearColor(0.f, 0.02f, 0.06f));
 
 	KillFeedBox->AddChild(Entry);
 
