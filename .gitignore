@@ -1,0 +1,38 @@
+# Unreal Engine .gitignore
+
+# Windows reserved device name file
+NUL
+
+# Compiled binaries
+Binaries/
+
+# Build artifacts
+Intermediate/
+
+# Derived Data Cache
+DerivedDataCache/
+
+# Saved data (logs, autosaves, config caches, etc.)
+Saved/
+
+# Visual Studio / Rider files
+.vs/
+.idea/
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# macOS
+.DS_Store
+
+# Thumbnails
+Thumbs.db
+
+# Built data (lightmaps etc.) - large binary files
+Content/Maps/*_BuiltData.uasset
+
+# Webcache
+webcache_*/

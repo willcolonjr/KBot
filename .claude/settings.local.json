@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command:*)",
+      "Bash(dir:*)",
+      "Bash(del:*)",
+      "Bash(reg query:*)",
+      "Bash(\"C:\\\\Program Files\\\\Epic Games\\\\UE_5.7\\\\Engine\\\\Build\\\\BatchFiles\\\\Build.bat\" KBotEditor Win64 Development -Project=\"c:\\\\Users\\\\Will\\\\Documents\\\\Unreal Projects\\\\KBot\\\\KBot.uproject\" -WaitMutex -FromMsBuild)"
+    ]
+  }
+}
